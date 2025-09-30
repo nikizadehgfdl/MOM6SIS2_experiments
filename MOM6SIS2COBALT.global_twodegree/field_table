@@ -522,6 +522,174 @@ nh3_src_var_record = 1
 nh3_src_var_gridspec = NONE
 nh3_valid_min = 0.0
 #
+#COBALT_v3
+#
+femd_src_file = INPUT/init_ocean_cobalt.res.nc
+femd_src_var_name = zero
+femd_src_var_unit = none
+femd_valid_min = 0.0
+#
+simd_src_file = INPUT/init_ocean_cobalt.res.nc
+simd_src_var_name = zero
+simd_src_var_unit = none
+simd_valid_min = 0.0
+##
+pdi_src_file = INPUT/init_ocean_cobalt.res.nc
+pdi_src_var_name = zero
+pdi_src_var_unit = none
+pdi_valid_min = 0.0
+#
+plg_src_file = INPUT/init_ocean_cobalt.res.nc
+plg_src_var_name = zero
+plg_src_var_unit = none
+plg_valid_min = 0.0
+#
+pmd_src_file = INPUT/init_ocean_cobalt.res.nc
+pmd_src_var_name = zero
+pmd_src_var_unit = none
+pmd_valid_min = 0.0
+#
+psm_src_file = INPUT/init_ocean_cobalt.res.nc
+psm_src_var_name = zero
+psm_src_var_unit = none
+psm_valid_min = 0.0
+#
+nmd_src_file = INPUT/init_ocean_cobalt.res.nc
+nmd_src_var_name = zero
+nmd_src_var_unit = none
+nmd_valid_min = 0.0
+#
+mu_mem_nmd_src_file = INPUT/init_ocean_cobalt.res.nc
+mu_mem_nmd_src_var_name = zero
+mu_mem_nmd_src_var_unit = none
+mu_mem_nmd_valid_min = 0.0
+#
+irr_aclm_z_src_file = INPUT/init_ocean_cobalt.res.nc
+irr_aclm_z_src_var_name = zero
+irr_aclm_z_src_var_unit = none
+irr_aclm_z_valid_min = 0.0
+#
+irr_aclm_sfc_src_file = INPUT/init_ocean_cobalt.res.nc
+irr_aclm_sfc_src_var_name = zero
+irr_aclm_sfc_src_var_unit = none
+irr_aclm_sfc_valid_min = 0.0
+#
+irr_aclm_src_file = INPUT/init_ocean_cobalt.res.nc
+irr_aclm_src_var_name = zero
+irr_aclm_src_var_unit = none
+irr_aclm_valid_min = 0.0
+#
+silg_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+silg_btf_src_var_name = zero
+silg_btf_src_var_unit = none
+silg_btf_valid_min = 0.0
+#
+simd_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+simd_btf_src_var_name = zero
+simd_btf_src_var_unit = none
+simd_btf_valid_min = 0.0
+#
+pdi_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+pdi_btf_src_var_name = zero
+pdi_btf_src_var_unit = none
+pdi_btf_valid_min = 0.0
+#
+plg_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+plg_btf_src_var_name = zero
+plg_btf_src_var_unit = none
+plg_btf_valid_min = 0.0
+#
+pmd_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+pmd_btf_src_var_name = zero
+pmd_btf_src_var_unit = none
+pmd_btf_valid_min = 0.0
+#
+psm_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+psm_btf_src_var_name = zero
+psm_btf_src_var_unit = none
+psm_btf_valid_min = 0.0
+#
+fedi_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+fedi_btf_src_var_name = zero
+fedi_btf_src_var_unit = none
+fedi_btf_valid_min = 0.0
+#
+felg_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+felg_btf_src_var_name = zero
+felg_btf_src_var_unit = none
+felg_btf_valid_min = 0.0
+#
+femd_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+femd_btf_src_var_name = zero
+femd_btf_src_var_unit = none
+femd_btf_valid_min = 0.0
+#
+fesm_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+fesm_btf_src_var_name = zero
+fesm_btf_src_var_unit = none
+fesm_btf_valid_min = 0.0
+#
+ndi_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+ndi_btf_src_var_name = zero
+ndi_btf_src_var_unit = none
+ndi_btf_valid_min = 0.0
+#
+nlg_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+nlg_btf_src_var_name = zero
+nlg_btf_src_var_unit = none
+nlg_btf_valid_min = 0.0
+#
+nmd_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+nmd_btf_src_var_name = zero
+nmd_btf_src_var_unit = none
+nmd_btf_valid_min = 0.0
+#
+nsm_btf_src_file = INPUT/init_ocean_cobalt.res.nc
+nsm_btf_src_var_name = zero
+nsm_btf_src_var_unit = none
+nsm_btf_valid_min = 0.0
+#
+#                                                                                                                       
+pcmlim_aclm_ndi_src_file = INPUT/init_ocean_cobalt.res.nc                                                                   
+pcmlim_aclm_ndi_src_var_name = zero                                                                                     
+pcmlim_aclm_ndi_src_var_unit = none                                                                                     
+pcmlim_aclm_ndi_valid_min = 0.0                                                                                         
+#                                                                                                                       
+pcmlim_aclm_nlg_src_file = INPUT/init_ocean_cobalt.res.nc                                                                   
+pcmlim_aclm_nlg_src_var_name = zero                                                                                     
+pcmlim_aclm_nlg_src_var_unit = none                                                                                     
+pcmlim_aclm_nlg_valid_min = 0.0                                                                                         
+#                                                                                                                       
+pcmlim_aclm_nmd_src_file = INPUT/init_ocean_cobalt.res.nc                                                                   
+pcmlim_aclm_nmd_src_var_name = zero                                                                                     
+pcmlim_aclm_nmd_src_var_unit = none                                                                                     
+pcmlim_aclm_nmd_valid_min = 0.0                                                                                         
+#                                                                                                                       
+pcmlim_aclm_nsm_src_file = INPUT/init_ocean_cobalt.res.nc                                                                   
+pcmlim_aclm_nsm_src_var_name = zero                                                                                     
+pcmlim_aclm_nsm_src_var_unit = none                                                                                     
+pcmlim_aclm_nsm_valid_min = 0.0                                                                                         
+#
+pdet_fast_btf_src_file = INPUT/init_ocean_cobalt.res.nc                                                                     
+pdet_fast_btf_src_var_name = zero                                                                                       
+pdet_fast_btf_src_var_unit = none                                                                                       
+pdet_fast_btf_valid_min = 0.0                                                                                           
+#                                                                                                                       
+pdet_fast_src_file = INPUT/init_ocean_cobalt.res.nc                                                                         
+pdet_fast_src_var_name = zero                                                                                           
+pdet_fast_src_var_unit = none                                                                                           
+pdet_fast_valid_min = 0.0                                                                                               
+#                                                                                                                       
+ndet_fast_src_file = INPUT/init_ocean_cobalt.res.nc                                                                         
+ndet_fast_src_var_name = zero                                                                                           
+ndet_fast_src_var_unit = none                                                                                           
+ndet_fast_valid_min = 0.0                                                                                               
+#                                                                                                                       
+ndet_fast_btf_src_file = INPUT/init_ocean_cobalt.res.nc                                                                     
+ndet_fast_btf_src_var_name = zero                                                                                       
+ndet_fast_btf_src_var_unit = none                                                                                       
+ndet_fast_btf_valid_min = 0.0                                                                                           
+#                                  
 /
 ###........................................
 "namelists","ocean_mod","generic_abiotic"

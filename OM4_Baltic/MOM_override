@@ -1,0 +1,6 @@
+!Run Particles
+USE_PARTICLES = TRUE                                                                                                    
+USE_UH_PARTICLES = TRUE                                                                                                    
+VERBOSITY = 2                                                                                                           
+#override DAYMAX = 10  
+

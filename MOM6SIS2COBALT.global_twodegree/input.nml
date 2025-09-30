@@ -16,11 +16,12 @@
 
  &atmos_model_nml
        layout= 0, 0
+       io_layout= 1, 1
 /
 
  &coupler_nml
        months = 0,
-       days   = 2,
+       days   = 1,
        current_date = 1949,1,1,0,0,0,
        hours = 0
        minutes = 0
@@ -71,25 +72,20 @@
 /
 
  &generic_COBALT_nml
+!do_CBED=.true.
        co2_calc = 'mocsy'
-       debug = .false.
-!       do_nh3_atm_ocean_exchange = .true.  !turn on exchange of NH3
-!       scheme_no3_nh4_lim        = 2       !update nh4/no3 uptake scheme
-!       scheme_nitrif             = 3       !new nitrification scheme
+       debug = .true.
 /
 
- &generic_abiotic_nml
-       co2_calc='mocsy'
+ &cobalt_input_nml
+       parameter_filename = 'INPUT/COBALT_input','INPUT/COBALT_override'
 /
 
  &generic_tracer_nml
        do_generic_tracer=.true.
-       do_generic_abiotic=.false.
-       do_generic_CFC=.false.
        do_generic_COBALT=.true.
-       do_generic_TOPAZ=.false.
-       do_generic_SF6=.false.
        force_update_fluxes=.true.
+       as_param='W14'
 /
 
  &ice_albedo_nml

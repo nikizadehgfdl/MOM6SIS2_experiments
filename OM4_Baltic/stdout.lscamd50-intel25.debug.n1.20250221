@@ -1,0 +1,1191 @@
+NOTE: MPP_DOMAINS_SET_STACK_SIZE: stack size set to    32768.
+NOTE: MPP_DOMAINS_SET_STACK_SIZE: stack size set to  2000000.
+ Entering coupler_init at 20250221 122021.308
+ Starting initializing ensemble_manager at 20250221 122021.308
+ Finished initializing ensemble_manager at 20250221 122021.308
+NOTE: coupler_init: Atmos PE range:      0     0 ens_01
+NOTE: coupler_init: Ocean PE range:      0     0 ens_01
+NOTE: coupler_init: Land PE range:      0     0 ens_01
+NOTE: coupler_init: Ice PE range:      0     0 ens_01
+NOTE: coupler_init: Running with SERIAL coupling.
+NOTE: coupler_init: Sending LAG fluxes to ocean.
+ Starting to initialize diag_manager at 20250221 122021.308
+ Finished initializing diag_manager at 20250221 122021.328
+ Starting to initialize tracer_manager at 20250221 122021.328
+NOTE: You are using the legacy version of the field_table
+ 
+ Dumping coupler_mod/types tree
+types/
+      air_sea_gas_flux_generic/
+            implementation/
+                  ocmip2/
+                        num_parameters = 2
+                  duce/
+                        num_parameters = 1
+                  johnson/
+                        num_parameters = 2
+            num_flags = 0
+            use_atm_pressure = T
+            use_10m_wind_speed = T
+            pass_through_ice = F
+            atm/
+                  name[1] = 'pcair'
+                  name[2] = 'u10'
+                  name[3] = 'psurf'
+                  long_name[1] = 'Atmospheric concentration'
+                  long_name[2] = 'Wind speed at 10 m'
+                  long_name[3] = 'Surface atmospheric pressure'
+                  units[1] = 'mol/mol'
+                  units[2] = 'm/s'
+                  units[3] = 'Pa'
+            ice/
+                  name[1] = 'alpha'
+                  name[2] = 'csurf'
+                  name[3] = 'sc_no'
+                  long_name[1] = 'Solubility w.r.t. atmosphere'
+                  long_name[2] = 'Ocean concentration'
+                  long_name[3] = 'Schmidt number'
+                  units[1] = 'mol/m^3/atm'
+                  units[2] = 'mol/m^3'
+                  units[3] = 'dimensionless'
+            flux/
+                  name[1] = 'flux'
+                  name[2] = 'deltap'
+                  name[3] = 'kw'
+                  name[4] = 'flux0'
+                  long_name[1] = 'Surface flux'
+                  long_name[2] = 'Ocean-air delta pressure'
+                  long_name[3] = 'Piston velocity'
+                  long_name[4] = 'Surface flux no atm'
+                  units[1] = 'mol/m^2/s'
+                  units[2] = 'uatm'
+                  units[3] = 'm/s'
+                  units[4] = 'mol/m^2/s'
+      air_sea_gas_flux/
+            implementation/
+                  ocmip2/
+                        num_parameters = 2
+                  ocmip2_data/
+                        num_parameters = 2
+                  linear/
+                        num_parameters = 3
+            num_flags = 0
+            use_atm_pressure = T
+            use_10m_wind_speed = T
+            pass_through_ice = F
+            atm/
+                  name[1] = 'pcair'
+                  name[2] = 'u10'
+                  name[3] = 'psurf'
+                  long_name[1] = 'Atmospheric concentration'
+                  long_name[2] = 'Wind speed at 10 m'
+                  long_name[3] = 'Surface atmospheric pressure'
+                  units[1] = 'mol/mol'
+                  units[2] = 'm/s'
+                  units[3] = 'Pa'
+            ice/
+                  name[1] = 'alpha'
+                  name[2] = 'csurf'
+                  long_name[1] = 'Solubility from atmosphere times Schmidt number term'
+                  long_name[2] = 'Ocean concentration times Schmidt number term'
+                  units[1] = 'mol/m^3/atm'
+                  units[2] = 'mol/m^3'
+            flux/
+                  name = 'flux'
+                  long_name = 'Surface flux'
+                  units = 'mol/m^2/s'
+      air_sea_deposition/
+            implementation/
+                  dry/
+                        num_parameters = 1
+                  wet/
+                        num_parameters = 1
+            num_flags = 0
+            use_atm_pressure = F
+            use_10m_wind_speed = F
+            pass_through_ice = T
+            atm/
+                  name = 'deposition'
+                  long_name = 'Atmospheric deposition'
+                  units = 'kg/m^2/s'
+            ice/
+                  name = NULL
+                  long_name = NULL
+                  units = NULL
+            flux/
+                  name = 'flux'
+                  long_name = 'Surface deposition'
+                  units = 'mol/m^2/s'
+      land_sea_runoff/
+            implementation/
+                  river/
+                        num_parameters = 1
+            num_flags = 0
+            use_atm_pressure = F
+            use_10m_wind_speed = F
+            pass_through_ice = T
+            atm/
+                  name = 'runoff'
+                  long_name = 'Concentration in land runoff'
+                  units = 'mol/m^3'
+            ice/
+                  name = NULL
+                  long_name = NULL
+                  units = NULL
+            flux/
+                  name = 'flux'
+                  long_name = 'Concentration in land runoff'
+                  units = 'mol/m^3'
+NOTE: open_param_file: INPUT/MOM_input has been opened successfully.
+NOTE: open_param_file: INPUT/MOM_override has been opened successfully.
+NOTE: open_param_file: INPUT/MOM_layout has been opened successfully.
+NOTE: close_param_file: INPUT/MOM_input has been closed successfully.
+NOTE: close_param_file: INPUT/MOM_override has been closed successfully.
+NOTE: close_param_file: INPUT/MOM_layout has been closed successfully.
+ 
+ ==>Note from atmos_ocean_fluxes_mod(aof_set_coupler_flux)[register_OCMIP2_CFC]:
+  Processing coupler fluxes cfc_11_flux
+ 
+ ==>Note from atmos_ocean_fluxes_mod(aof_set_coupler_flux)[register_OCMIP2_CFC]:
+  Processing coupler fluxes cfc_12_flux
+ ==>Note from atmos_ocean_fluxes_mod(atmos_ocean_fluxes_init): Processing 
+           2  gas fluxes
+ 
+ Dumping fluxes tracer tree
+fluxes/
+      cfc_11_flux/
+            flux_type = 'air_sea_gas_flux'
+            implementation = 'ocmip2'
+            atm_tr_index = 0
+            mol_wt = 0.000000000000000E+000
+            ice_restart_file = 'ice_ocmip2_cfc.res.nc'
+            ocean_restart_file = 'ocmip2_cfc.res.nc'
+            param[1] = 9.360000000000000E-007
+            param[2] = 9.756100000000000E-006
+            flag = NULL
+            flux-units = 'mol/m^2/s'
+            flux-long_name = 'Surface flux'
+            pcair-units = 'mol/mol'
+            pcair-long_name = 'Atmospheric concentration'
+            u10-units = 'm/s'
+            u10-long_name = 'Wind speed at 10 m'
+            psurf-units = 'Pa'
+            psurf-long_name = 'Surface atmospheric pressure'
+            alpha-units = 'mol/m^3/atm'
+            alpha-long_name = 'Solubility from atmosphere times Schmidt number term'
+            csurf-units = 'mol/m^3'
+            csurf-long_name = 'Ocean concentration times Schmidt number term'
+      cfc_12_flux/
+            flux_type = 'air_sea_gas_flux'
+            implementation = 'ocmip2'
+            atm_tr_index = 0
+            mol_wt = 0.000000000000000E+000
+            ice_restart_file = 'ice_ocmip2_cfc.res.nc'
+            ocean_restart_file = 'ocmip2_cfc.res.nc'
+            param[1] = 9.360000000000000E-007
+            param[2] = 9.756100000000000E-006
+            flag = NULL
+            flux-units = 'mol/m^2/s'
+            flux-long_name = 'Surface flux'
+            pcair-units = 'mol/mol'
+            pcair-long_name = 'Atmospheric concentration'
+            u10-units = 'm/s'
+            u10-long_name = 'Wind speed at 10 m'
+            psurf-units = 'Pa'
+            psurf-long_name = 'Surface atmospheric pressure'
+            alpha-units = 'mol/m^3/atm'
+            alpha-long_name = 'Solubility from atmosphere times Schmidt number term'
+            csurf-units = 'mol/m^3'
+            csurf-long_name = 'Ocean concentration times Schmidt number term'
+ Finished initializing tracer_manager at 20250221 122021.349
+ Beginning to initialize component models at 20250221 122021.349
+ Starting to initialize atmospheric model at 20250221 122021.349
+ atmos model domain decomposition
+whalo =    1, ehalo =    1, shalo =    1, nhalo =    1
+  X-AXIS =   23
+  Y-AXIS =   14
+NOTE: grid2_mod/get_grid_cell_vertices domain is not present, global data will be read
+NOTE: grid2_mod/get_grid_cell_centers domain is not present, global data will be read
+ Finished initializing atmospheric model at 20250221 122021.352
+NOTE: You are using the legacy table.
+ Starting to initialize land model at 20250221 122021.356
+ land model domain decomposition
+whalo =    1, ehalo =    1, shalo =    1, nhalo =    1
+  X-AXIS =   23
+  Y-AXIS =   14
+NOTE: grid2_mod/get_grid_cell_centers domain is not present, global data will be read
+ Finished initializing land model at 20250221 122021.357
+NOTE: You are using the legacy table.
+ Starting to initialize ice model at 20250221 122021.358
+NOTE: open_param_file: INPUT/SIS_input has been opened successfully.
+NOTE: open_param_file: INPUT/SIS_override has been opened successfully.
+NOTE: open_param_file: INPUT/SIS_layout has been opened successfully.
+NOTE: callTree: ---> ice_model_init(), ice_model.F90
+ ice model domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =   23
+  Y-AXIS =   14
+ ice modelc domain decomposition
+whalo =    1, ehalo =    1, shalo =    1, nhalo =    1
+  X-AXIS =   11
+  Y-AXIS =    7
+NOTE: callTree:    o domains initialized (ice_model_init)
+ ice model domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =   23
+  Y-AXIS =   14
+ ice model domain decomposition
+whalo =    1, ehalo =    1, shalo =    1, nhalo =    1
+  X-AXIS =   11
+  Y-AXIS =    7
+NOTE: callTree:    ---> SIS_initialize_fixed(), SIS_fixed_initialization.F90
+NOTE: callTree:       ---> set_grid_metrics(), MOM_grid_initialize.F90
+NOTE: callTree:          ---> set_grid_metrics_from_mosaic(), MOM_grid_initialize.F90
+ MOM_MOSAIC domain decomposition
+whalo =    5, ehalo =    5, shalo =    5, nhalo =    5
+  X-AXIS =   46
+  Y-AXIS =   28
+ MOM_MOSAIC domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =   23
+  Y-AXIS =   14
+NOTE: callTree:          <--- set_grid_metrics_from_mosaic()
+NOTE: callTree:          ---> set_derived_metrics(), MOM_grid_initialize.F90
+NOTE: callTree:          <--- set_derived_metrics()
+NOTE: callTree:       <--- set_grid_metrics()
+NOTE: callTree:       ---> initialize_topography_from_file(), MOM_shared_initialization.F90
+NOTE: callTree:          ---> apply_topography_edits_from_file(), MOM_shared_initialization.F90
+NOTE: callTree:          <--- initialize_topography_from_file()
+NOTE: callTree:          ---> limit_topography(), MOM_shared_initialization.F90
+NOTE: callTree:          <--- limit_topography()
+NOTE: callTree:          ---> initialize_masks(), MOM_grid_initialize.F90
+NOTE: callTree:          <--- initialize_masks()
+NOTE: callTree:          ---> MOM_initialize_rotation(), MOM_shared_initialization.F90
+NOTE: callTree:             ---> set_rotation_planetary(), MOM_shared_initialization.F90
+NOTE: callTree:             <--- set_rotation_planetary()
+NOTE: callTree:          <--- MOM_initialize_rotation()
+NOTE: callTree:          ---> MOM_calculate_grad_Coriolis(), MOM_shared_initialization.F90
+NOTE: callTree:          <--- MOM_calculate_grad_Coriolis()
+NOTE: callTree:          ---> write_ocean_geometry_file()
+
+WARNING: Open_file is appending .nc to the filename ./sea_ice_geometry
+
+
+WARNING: Open_file is appending .nc to the filename ./sea_ice_geometry
+
+NOTE: callTree:          <--- write_ocean_geometry_file()
+NOTE: callTree:       <--- SIS_initialize_fixed()
+NOTE:   SIS_hor_grid.F90, set_hor_grid: allocating metrics
+ ice model aux domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =   23
+  Y-AXIS =   14
+ ice model aux domain decomposition
+whalo =    1, ehalo =    1, shalo =    1, nhalo =    1
+  X-AXIS =   11
+  Y-AXIS =    7
+ ice_nohalo domain decomposition
+whalo =    0, ehalo =    0, shalo =    0, nhalo =    0
+  X-AXIS =   23
+  Y-AXIS =   14
+ ice model fast domain decomposition
+whalo =    0, ehalo =    0, shalo =    0, nhalo =    0
+  X-AXIS =   23
+  Y-AXIS =   14
+ ice model fastc domain decomposition
+whalo =    0, ehalo =    0, shalo =    0, nhalo =    0
+  X-AXIS =   11
+  Y-AXIS =    7
+NOTE: callTree:       o domains initialized (ice_model_init)
+ ice model fast domain decomposition
+whalo =    0, ehalo =    0, shalo =    0, nhalo =    0
+  X-AXIS =   23
+  Y-AXIS =   14
+ ice model fast domain decomposition
+whalo =    0, ehalo =    0, shalo =    0, nhalo =    0
+  X-AXIS =   11
+  Y-AXIS =    7
+NOTE: callTree:       ---> SIS_initialize_fixed(), SIS_fixed_initialization.F90
+NOTE: callTree:          ---> set_grid_metrics(), MOM_grid_initialize.F90
+NOTE: callTree:             ---> set_grid_metrics_from_mosaic(), MOM_grid_initialize.F90
+ MOM_MOSAIC domain decomposition
+whalo =    1, ehalo =    1, shalo =    1, nhalo =    1
+  X-AXIS =   46
+  Y-AXIS =   28
+ MOM_MOSAIC domain decomposition
+whalo =    0, ehalo =    0, shalo =    0, nhalo =    0
+  X-AXIS =   23
+  Y-AXIS =   14
+NOTE: callTree:             <--- set_grid_metrics_from_mosaic()
+NOTE: callTree:             ---> set_derived_metrics(), MOM_grid_initialize.F90
+NOTE: callTree:             <--- set_derived_metrics()
+NOTE: callTree:          <--- set_grid_metrics()
+NOTE: callTree:          ---> initialize_topography_from_file(), MOM_shared_initialization.F90
+NOTE: callTree:             ---> apply_topography_edits_from_file(), MOM_shared_initialization.F90
+NOTE: callTree:             <--- initialize_topography_from_file()
+NOTE: callTree:             ---> limit_topography(), MOM_shared_initialization.F90
+NOTE: callTree:             <--- limit_topography()
+NOTE: callTree:             ---> initialize_masks(), MOM_grid_initialize.F90
+NOTE: callTree:             <--- initialize_masks()
+NOTE: callTree:             ---> MOM_initialize_rotation(), MOM_shared_initialization.F90
+NOTE: callTree:                ---> set_rotation_planetary(), MOM_shared_initialization.F90
+NOTE: callTree:                <--- set_rotation_planetary()
+NOTE: callTree:             <--- MOM_initialize_rotation()
+NOTE: callTree:             ---> MOM_calculate_grad_Coriolis(), MOM_shared_initialization.F90
+NOTE: callTree:             <--- MOM_calculate_grad_Coriolis()
+NOTE: callTree:          <--- SIS_initialize_fixed()
+NOTE:   SIS_hor_grid.F90, set_hor_grid: allocating metrics
+ ice model aux domain decomposition
+whalo =    0, ehalo =    0, shalo =    0, nhalo =    0
+  X-AXIS =   23
+  Y-AXIS =   14
+ ice model aux domain decomposition
+whalo =    0, ehalo =    0, shalo =    0, nhalo =    0
+  X-AXIS =   11
+  Y-AXIS =    7
+ ice_nohalo domain decomposition
+whalo =    0, ehalo =    0, shalo =    0, nhalo =    0
+  X-AXIS =   23
+  Y-AXIS =   14
+NOTE: You are using the legacy table.
+NOTE: You are using the legacy table.
+NOTE: callTree:          ---> SIS_slow_thermo_init(), SIS_slow_thermo.F90
+NOTE: callTree:          <--- SIS_slow_thermo_init()
+NOTE: callTree:          ---> SIS_dyn_trans_init(), SIS_dyn_trans.F90
+NOTE: callTree:          <--- SIS_dyn_trans_init()
+
+WARNING: open_ASCII_file: File ./seaice.stats opened WRITEONLY already exists!
+
+
+WARNING: open_ASCII_file: File ./seaice.stats opened WRITEONLY already exists!
+
+SIS Date      1/01/01 00:00:00      0: Area 0.000000000000E+00 0.000000000000E+00, Mass  0.00000000000E+00 0.00000000000E+00
+ Total Ice Mass:   0.0000000000000000E+00, Change:  0.00000E+00 Error:  0.00000E+00 ( 0.0E+00)
+ Total Ice Salt:   0.0000000000000000E+00, Change:  0.00000E+00 Error:  0.00000E+00
+ Total Ice Heat:   0.0000000000000000E+00, Change:  0.00000E+00 Error:  0.00000E+00
+NOTE: callTree:          ---> SIS_fast_thermo_init(), SIS_fast_thermo.F90
+NOTE: callTree:          <--- SIS_fast_thermo_init()
+NOTE: close_param_file: INPUT/SIS_input has been closed successfully.
+NOTE: close_param_file: INPUT/SIS_override has been closed successfully.
+NOTE: close_param_file: INPUT/SIS_layout has been closed successfully.
+NOTE: callTree:       <--- ice_model_init()
+ Finished initializing ice model at 20250221 122021.427
+NOTE: You are using the legacy table.
+ Starting to initialize ocean model at 20250221 122021.429
+NOTE: callTree:       ---> ocean_model_init(), ocean_model_MOM.F90
+NOTE: open_param_file: INPUT/MOM_input has been opened successfully.
+NOTE: open_param_file: INPUT/MOM_override has been opened successfully.
+NOTE: open_param_file: INPUT/MOM_layout has been opened successfully.
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   23
+  Y-AXIS =   14
+ MOM_inc domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =   11
+  Y-AXIS =    7
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   23
+  Y-AXIS =   14
+ MOM_in domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =   11
+  Y-AXIS =    7
+ MOM_MOSAIC domain decomposition
+whalo =    9, ehalo =    9, shalo =    9, nhalo =    9
+  X-AXIS =   46
+  Y-AXIS =   28
+ MOM_MOSAIC domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   23
+  Y-AXIS =   14
+
+WARNING: Open_file is appending .nc to the filename ./ocean_geometry
+
+
+WARNING: Open_file is appending .nc to the filename ./ocean_geometry
+
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   23
+  Y-AXIS =   14
+ MOM_in domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =   11
+  Y-AXIS =    7
+ MOM_in domain decomposition
+whalo =    4, ehalo =    4, shalo =    4, nhalo =    4
+  X-AXIS =   23
+  Y-AXIS =   14
+ MOM_in domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =   11
+  Y-AXIS =    7
+NOTE: MOM_restart: Unable to find h_ML queried by pointer, probably because of the suspect comparison of pointers by ASSOCIATED.
+NOTE: MOM_restart: Unknown restart variable h_ML queried for initialization.
+NOTE: You are using the legacy table.
+ MOM_in domain decomposition
+whalo =    0, ehalo =    0, shalo =    0, nhalo =    0
+  X-AXIS =   23
+  Y-AXIS =   14
+
+WARNING: Unused line in INPUT/MOM_layout : #override OCEAN_OMP_THREADS = 1
+
+
+WARNING: Unused line in INPUT/MOM_layout : #override OCEAN_OMP_THREADS = 1
+
+NOTE: ==== Completed MOM6 Coupled Initialization ====
+ Finished initializing ocean model at 20250221 122022.569
+ Starting to initialize data_override at 20250221 122022.569
+NOTE: You are using the legacy table.
+ Finished initializing data_override at 20250221 122022.570
+ Finished initializing component models at 20250221 122022.570
+ Starting to initialize flux_exchange at 20250221 122022.570
+ ==>Note from flux_exchange_mod(flux_exchange_init):
+  Number of exchanged tracers =            1
+ Tracer field name :sphum
+NOTE: atm_land_ice_flux_exchange_mod: tracer "co2" not present in the atmosphere
+ NOTE from xgrid_mod: use second_order conservative exchange
+NOTE: xgrid_mod: reading exchange grid information from mosaic grid file
+ Checked data is array of constant 1
+ ATM(ATMOCNLND)=  3.825380639357329E-003  3.825380639357325E-003
+  3.825380639357324E-003
+ OCN(ATMOCNLND)=  1.177156116126523E-003  1.177156116126523E-003
+  1.177156116126523E-003
+ LND(ATMOCNLND)=  2.648224523230802E-003  2.648224523230802E-003
+  2.648224523230802E-003
+ Checked data is array of random number between 0 and 1 using second_order
+ ATM(ATMOCNLND)=  2.010060670346405E-003  2.010060670346405E-003
+  2.010060670346405E-003
+ OCN(ATMOCNLND)=  6.485715385520389E-004  6.485715385520389E-004
+  6.485715385520390E-004
+ LND(ATMOCNLND)=  1.314110354651748E-003  1.314110354651748E-003
+  1.314110354651748E-003
+NOTE: diag_field_init in atm_land_ice_flux_exchange_mod: diagnostic field "dynamics", "area" is not in the diag_table
+NOTE: xgrid_mod: reading exchange grid information from mosaic grid file
+ Checked data is array of constant 1
+ LND(LNDOCN)=  1.177156116126523E-003  1.177156116126523E-003
+  1.177156116126523E-003
+ OCN(LNDOCN)=  1.177156116126523E-003  1.177156116126523E-003
+  1.177156116126523E-003
+ Finsihed initializing flux_exchange at 20250221 122022.594
+ BEGIN CHECKSUM(Atmos_data_type):: coupler_init+           0
+CHECKSUM::     atm%lon_bnd                 =     BEC57687E1BC3C7C
+CHECKSUM::     atm%lat_bnd                 =     EA3F72F732267D01
+CHECKSUM::     atm%t_bot                   =      E36200000000000
+CHECKSUM::     atm%tr_bot(:,:,n)           =                    0
+CHECKSUM::     atm%z_bot                   =     AD48000000000000
+CHECKSUM::     atm%p_bot                   =     B826B70000000000
+CHECKSUM::     atm%u_bot                   =                    0
+CHECKSUM::     atm%v_bot                   =                    0
+CHECKSUM::     atm%p_surf                  =     B875540000000000
+CHECKSUM::     atm%slp                     =     B875540000000000
+CHECKSUM::     atm%gust                    =                    0
+CHECKSUM::     atm%coszen                  =                    0
+CHECKSUM::     atm%flux_sw                 =                    0
+CHECKSUM::     atm%flux_sw_dir             =                    0
+CHECKSUM::     atm%flux_sw_dif             =                    0
+CHECKSUM::     atm%flux_sw_down_vis_dir    =                    0
+CHECKSUM::     atm%flux_sw_down_vis_dif    =                    0
+CHECKSUM::     atm%flux_sw_down_total_dir  =                    0
+CHECKSUM::     atm%flux_sw_down_total_dif  =                    0
+CHECKSUM::     atm%flux_sw_vis             =                    0
+CHECKSUM::     atm%flux_sw_vis_dir         =                    0
+CHECKSUM::     atm%flux_sw_vis_dif         =                    0
+CHECKSUM::     atm%flux_lw                 =                    0
+CHECKSUM::     atm%lprec                   =                    0
+CHECKSUM::     atm%fprec                   =                    0
+ BEGIN CHECKSUM(lnd_ice_Atm_bnd_type):: coupler_init+           0
+CHECKSUM::lnd_ice_atm_bnd_type%t           =      E36200000000000
+CHECKSUM::lnd_ice_atm_bnd_type%albedo      =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%albedo_vis_ =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%albedo_nir_ =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%albedo_vis_ =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%albedo_nir_ =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%land_frac   =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dt_t        =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dt_tr(:,:,n =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dt_tr(:,:,n =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dt_tr(:,:,n =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dt_tr(:,:,n =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%u_flux      =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%v_flux      =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dtaudu      =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dtaudv      =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%u_star      =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%b_star      =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%q_star      =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%wind        =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%thv_atm     =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%thv_surf    =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%rough_mom   =     E4A28F5C28F5C2B6
+ BEGIN CHECKSUM(ice_data_type):: coupler_init+           0
+   CHECKSUM::   ice_data_type%part_size       =                    0
+   CHECKSUM::   ice_data_type%t_surf          =                    0
+   CHECKSUM::   ice_data_type%s_surf          =                    0
+   CHECKSUM::   ice_data_type%albedo          =                    0
+   CHECKSUM::   ice_data_type%albedo_vis_dir  =                    0
+   CHECKSUM::   ice_data_type%albedo_nir_dir  =                    0
+   CHECKSUM::   ice_data_type%albedo_vis_dif  =                    0
+   CHECKSUM::   ice_data_type%albedo_nir_dif  =                    0
+   CHECKSUM::       ice_data_type%rough_mom   =     39D63886594AF79C
+   CHECKSUM::       ice_data_type%rough_heat  =     39D63886594AF79C
+   CHECKSUM::       ice_data_type%rough_moist =     39D63886594AF79C
+   CHECKSUM::           ice_data_type%u_surf  =                    0
+   CHECKSUM::           ice_data_type%v_surf  =                    0
+   CHECKSUM::                ice%cfc_11_flux_alpha_ice =                    0
+   CHECKSUM::                ice%cfc_11_flux_csurf_ice =                    0
+   CHECKSUM::                ice%cfc_12_flux_alpha_ice =                    0
+   CHECKSUM::                ice%cfc_12_flux_csurf_ice =                    0
+   CHECKSUM::  ice_data_type%flux_u           =                    0
+   CHECKSUM::  ice_data_type%flux_v           =                    0
+   CHECKSUM::  ice_data_type%flux_t           =                    0
+   CHECKSUM::  ice_data_type%flux_q           =                    0
+   CHECKSUM::  ice_data_type%flux_lw          =                    0
+   CHECKSUM::  ice_data_type%flux_sw_vis_dir  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_vis_dif  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_nir_dir  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_nir_dif  =                    0
+   CHECKSUM::  ice_data_type%flux_lh          =                    0
+   CHECKSUM::  ice_data_type%lprec            =                    0
+   CHECKSUM::  ice_data_type%fprec            =                    0
+   CHECKSUM::  ice_data_type%p_surf           =                    0
+   CHECKSUM::  ice_data_type%runoff           =                    0
+   CHECKSUM::  ice_data_type%calving          =                    0
+   CHECKSUM::  ice_data_type%flux_salt        =                    0
+ BEGIN CHECKSUM(atmos_ice_boundary_type):: coupler_init+           0
+CHECKSUM::       atm_ice_bnd_type%u_flux   =                    0
+CHECKSUM::       atm_ice_bnd_type%v_flux   =                    0
+CHECKSUM::       atm_ice_bnd_type%u_star   =                    0
+CHECKSUM::       atm_ice_bnd_type%t_flux   =                    0
+CHECKSUM::       atm_ice_bnd_type%q_flux   =                    0
+CHECKSUM::       atm_ice_bnd_type%lw_flux  =                    0
+CHECKSUM::atm_ice_bnd_type%sw_flux_vis_dir =                    0
+CHECKSUM::atm_ice_bnd_type%sw_flux_vis_dif =                    0
+CHECKSUM::atm_ice_bnd_type%sw_flux_nir_dir =                    0
+CHECKSUM::atm_ice_bnd_type%sw_flux_nir_dif =                    0
+CHECKSUM::atm_ice_bnd_type%sw_down_vis_dir =                    0
+CHECKSUM::atm_ice_bnd_type%sw_down_vis_dif =                    0
+CHECKSUM::atm_ice_bnd_type%sw_down_nir_dir =                    0
+CHECKSUM::atm_ice_bnd_type%sw_down_nir_dif =                    0
+CHECKSUM::        atm_ice_bnd_type%lprec   =                    0
+CHECKSUM::        atm_ice_bnd_type%fprec   =                    0
+CHECKSUM::        atm_ice_bnd_type%dhdt    =                    0
+CHECKSUM::        atm_ice_bnd_type%dedt    =                    0
+CHECKSUM::        atm_ice_bnd_type%drdt    =                    0
+CHECKSUM::        atm_ice_bnd_type%coszen  =                    0
+CHECKSUM::        atm_ice_bnd_type%p       =                    0
+ BEGIN CHECKSUM(land_data_type):: coupler_init+           0
+CHECKSUM::         land%tile_size          =     6BE0000000000000
+CHECKSUM::         land%t_surf             =      EC3000000000000
+CHECKSUM::         land%t_ca               =      EC3000000000000
+CHECKSUM::         land%albedo             =                    0
+CHECKSUM::         land%albedo_vis_dir     =                    0
+CHECKSUM::         land%albedo_nir_dir     =                    0
+CHECKSUM::         land%albedo_vis_dif     =                    0
+CHECKSUM::         land%albedo_nir_dif     =                    0
+CHECKSUM::         land%rough_mom          =                    0
+CHECKSUM::         land%rough_heat         =                    0
+CHECKSUM::         land%rough_scale        =     6BE0000000000000
+CHECKSUM::         land%tr                 =                    0
+CHECKSUM::         land%discharge          =                    0
+CHECKSUM::         land%discharge_snow     =                    0
+CHECKSUM::         land%discharge_heat     =                    0
+ BEGIN CHECKSUM(atmos_land_boundary_type):: coupler_init+           0
+CHECKSUM::     albt%t_flux                 =                    0
+CHECKSUM::     albt%lw_flux                =                    0
+CHECKSUM::     albt%lwdn_flux              =                    0
+CHECKSUM::     albt%sw_flux                =                    0
+CHECKSUM::   albt%swdn_flux                =                    0
+CHECKSUM::     albt%lprec                  =                    0
+CHECKSUM::     albt%fprec                  =                    0
+CHECKSUM::     albt%tprec                  =                    0
+CHECKSUM::     albt%sw_flux_down_vis_dir   =                    0
+CHECKSUM::     albt%sw_flux_down_total_dir =                    0
+CHECKSUM::     albt%sw_flux_down_vis_dif   =                    0
+CHECKSUM::     albt%sw_flux_down_total_dif =                    0
+CHECKSUM::     albt%dhdt                   =                    0
+CHECKSUM::     albt%dhdq                   =                    0
+CHECKSUM::     albt%drdt                   =                    0
+CHECKSUM::     albt%cd_m                   =                    0
+CHECKSUM::     albt%cd_t                   =                    0
+CHECKSUM::     albt%ustar                  =                    0
+CHECKSUM::     albt%bstar                  =                    0
+CHECKSUM::     albt%wind                   =                    0
+CHECKSUM::     albt%z_bot                  =                    0
+CHECKSUM::     albt%drag_q                 =                    0
+CHECKSUM::     albt%p_surf                 =     B875540000000000
+CHECKSUM::     albt%tr_flux                =                    0
+CHECKSUM::     albt%dfdtr                  =                    0
+ BEGIN CHECKSUM(ocean_type):: coupler_init+           0
+   CHECKSUM::     ocean%t_surf    =      E501A203F85A5C4
+   CHECKSUM::     ocean%s_surf    =     C9439BA6BF61BE04
+   CHECKSUM::     ocean%u_surf    =                    0
+   CHECKSUM::     ocean%v_surf    =                    0
+   CHECKSUM::     ocean%sea_lev   =      38490148C800000
+   CHECKSUM::     ocean%frazil    =                    0
+   CHECKSUM::ocean%melt_potential =                    0
+   CHECKSUM::              ocean%cfc_11_flux_alpha_ocn =     9BB96F5E0474A789
+   CHECKSUM::              ocean%cfc_11_flux_csurf_ocn =     E04FC7E4C08762A0
+   CHECKSUM::              ocean%cfc_12_flux_alpha_ocn =     8F07A71B8EC09145
+   CHECKSUM::              ocean%cfc_12_flux_csurf_ocn =     DF333792841469A0
+ BEGIN CHECKSUM(ice_ocean_boundary_type):: coupler_init+           0
+   CHECKSUM::iobt%u_flux          =                    0
+   CHECKSUM::iobt%v_flux          =                    0
+   CHECKSUM::iobt%t_flux          =                    0
+   CHECKSUM::iobt%q_flux          =                    0
+   CHECKSUM::iobt%salt_flux       =                    0
+   CHECKSUM::iobt%lw_flux         =                    0
+   CHECKSUM::iobt%sw_flux_vis_dir =                    0
+   CHECKSUM::iobt%sw_flux_vis_dif =                    0
+   CHECKSUM::iobt%sw_flux_nir_dir =                    0
+   CHECKSUM::iobt%sw_flux_nir_dif =                    0
+   CHECKSUM::iobt%lprec           =                    0
+   CHECKSUM::iobt%fprec           =                    0
+   CHECKSUM::iobt%runoff          =                    0
+   CHECKSUM::iobt%calving         =                    0
+   CHECKSUM::iobt%p               =                    0
+   CHECKSUM::            iobt%cfc_11_flux_flux_ice_ocn =                    0
+   CHECKSUM::            iobt%cfc_12_flux_flux_ice_ocn =                    0
+ BEGIN CHECKSUM(ice_data_type):: coupler_init+           0
+   CHECKSUM::   ice_data_type%part_size       =                    0
+   CHECKSUM::   ice_data_type%t_surf          =                    0
+   CHECKSUM::   ice_data_type%s_surf          =                    0
+   CHECKSUM::   ice_data_type%albedo          =                    0
+   CHECKSUM::   ice_data_type%albedo_vis_dir  =                    0
+   CHECKSUM::   ice_data_type%albedo_nir_dir  =                    0
+   CHECKSUM::   ice_data_type%albedo_vis_dif  =                    0
+   CHECKSUM::   ice_data_type%albedo_nir_dif  =                    0
+   CHECKSUM::       ice_data_type%rough_mom   =     39D63886594AF79C
+   CHECKSUM::       ice_data_type%rough_heat  =     39D63886594AF79C
+   CHECKSUM::       ice_data_type%rough_moist =     39D63886594AF79C
+   CHECKSUM::           ice_data_type%u_surf  =                    0
+   CHECKSUM::           ice_data_type%v_surf  =                    0
+   CHECKSUM::                ice%cfc_11_flux_alpha_ice =                    0
+   CHECKSUM::                ice%cfc_11_flux_csurf_ice =                    0
+   CHECKSUM::                ice%cfc_12_flux_alpha_ice =                    0
+   CHECKSUM::                ice%cfc_12_flux_csurf_ice =                    0
+   CHECKSUM::  ice_data_type%flux_u           =                    0
+   CHECKSUM::  ice_data_type%flux_v           =                    0
+   CHECKSUM::  ice_data_type%flux_t           =                    0
+   CHECKSUM::  ice_data_type%flux_q           =                    0
+   CHECKSUM::  ice_data_type%flux_lw          =                    0
+   CHECKSUM::  ice_data_type%flux_sw_vis_dir  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_vis_dif  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_nir_dir  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_nir_dif  =                    0
+   CHECKSUM::  ice_data_type%flux_lh          =                    0
+   CHECKSUM::  ice_data_type%lprec            =                    0
+   CHECKSUM::  ice_data_type%fprec            =                    0
+   CHECKSUM::  ice_data_type%p_surf           =                    0
+   CHECKSUM::  ice_data_type%runoff           =                    0
+   CHECKSUM::  ice_data_type%calving          =                    0
+   CHECKSUM::  ice_data_type%flux_salt        =                    0
+ BEGIN CHECKSUM(ocean_ice_boundary_type):: coupler_init+           0
+CHECKSUM::      ocn_ice_bnd_type%u         =                    0
+CHECKSUM::      ocn_ice_bnd_type%v         =                    0
+CHECKSUM::      ocn_ice_bnd_type%t         =      E36200000000000
+CHECKSUM::      ocn_ice_bnd_type%s         =                    0
+CHECKSUM::      ocn_ice_bnd_type%frazil    =                    0
+CHECKSUM::      ocn_ice_bnd_type%sea_level =                    0
+   CHECKSUM::           oibt%cfc_11_flux_alpha_ocn_ice =                    0
+   CHECKSUM::           oibt%cfc_11_flux_csurf_ocn_ice =                    0
+   CHECKSUM::           oibt%cfc_12_flux_alpha_ocn_ice =                    0
+   CHECKSUM::           oibt%cfc_12_flux_csurf_ocn_ice =                    0
+ Exiting coupler_init at 20250221 122022.596
+ ================Stocks Report Guide=====================================
+  
+ S(t) = Total amount     of a tracer in the component model at time t.
+        Calculated via the component model itself.
+  
+ F(t) = Cumulative input of a tracer to the component model at time t.
+        Calculated via interchange of fluxes with other component models.
+  
+ S(t) - S(0) = Cumulative increase of the component stocks at time t
+               Calculated by the component itself.
+  
+ In a conserving component F(t)=S(t)-S(0) to within numerical accuracy.
+  
+ Component Model refers to one of OCN, ATM, LND or ICE
+ 
+ NOTE: When use_lag_fluxes=.true. is used in coupler, the ocean stocks 
+       calculations are in error by an order which scales as the inverse
+       of the number of time steps.
+  
+ =======================================================================
+ ======================Initial Stock S(0)===============================
+     water[Kg]                heat[Joules]             salt[Kg]
+ATM  0.000000000000000E+00    0.000000000000000E+00    0.000000000000000E+00
+LND  0.000000000000000E+00    0.000000000000000E+00    0.000000000000000E+00
+ICE  0.000000000000000E+00    0.000000000000000E+00    0.000000000000000E+00
+OCN  6.395653815093290E+16    1.357553262430337E+21    1.518796673964269E+15
+ ========================================================================
+ 
+NOTE: time_interp_external_mod: file ./INPUT/runoff.nc  has only one time level
+
+WARNING: open_ASCII_file: File ./ocean.stats opened WRITEONLY already exists!
+
+
+WARNING: open_ASCII_file: File ./ocean.stats opened WRITEONLY already exists!
+
+MOM Date      1/01/01 00:00:00      0: En 2.440512E+00, MaxCFL  0.00000, Mass 6.395653815093E+16, Salt  23.74732463443, Temp   5.40794503044
+    Total Energy: 438154404B161DC4  1.5608671099078054E+17
+    Total Mass:   6.3956538150932920E+16, Change:   0.0000000000000000E+00 Error:  0.00000E+00 ( 0.0E+00)
+    Total Salt:   1.5187966739642688E+15, Change:   0.0000000000000000E+00 Error:  0.00000E+00 ( 0.0E+00)
+    Total Heat:   1.3575532624303363E+21, Change:   0.0000000000000000E+00 Error:  0.00000E+00 ( 0.0E+00)
+      Total age:   0.0000000000000000E+00 yr kg
+      Total CFC11:   0.0000000000000000E+00 mol m-3 kg
+      Total CFC12:   0.0000000000000000E+00 mol m-3 kg
+SIS Date      1/01/01 06:00:00      3: Area 6.649303991545E+09 0.000000000000E+00, Mass  5.27240955527E+11 0.00000000000E+00
+ Total Ice Mass:   5.2724095552712451E+11, Change:  5.27241E+11 Error:  1.37512E-04 ( 2.6E-16)
+ Total Ice Salt:   2.6334178643801022E+09, Change:  2.63342E+09 Error:  9.46418E-07 ( 3.6E-16)
+ Total Ice Heat:  -1.6226702543845850E+17, Change: -1.62267E+17 Error:  6.85336E+01 (-4.2E-16)
+MOM Date      1/01/01 06:00:00      3: En 1.889484E+00, MaxCFL  0.02169, Mass 6.395601277006E+16, Salt  23.74747863849, Temp   5.40244924633
+    Total Energy: 437AD52D325D7756  1.2084383183532579E+17
+    Total Mass:   6.3956012770061376E+16, Change:  -5.2538087154851062E+11 Error:  4.41733E+03 ( 6.9E-14)
+    Total Salt:   1.5187940470600295E+15, Change:  -2.6269042395221252E+09 Error:  1.40307E+02 ( 9.2E-14)
+    Total Heat:   1.3561625184766423E+21, Change:  -1.3907439536939715E+18 Error:  2.25510E+08 ( 1.7E-13)
+      Total age:   3.8811404900270656E+13 yr kg
+      Total CFC11:   0.0000000000000000E+00 mol m-3 kg
+      Total CFC12:   0.0000000000000000E+00 mol m-3 kg
+SIS Date      1/01/01 12:00:00      6: Area 6.632837212089E+09 0.000000000000E+00, Mass  5.21389115465E+11 0.00000000000E+00
+ Total Ice Mass:   5.2138911546546320E+11, Change: -5.85184E+09 Error: -1.22211E-04 (-2.3E-16)
+ Total Ice Salt:   2.5948008203764310E+09, Change: -3.86170E+07 Error: -4.90472E-07 (-1.9E-16)
+ Total Ice Heat:  -1.6216484397198336E+17, Change:  1.02181E+14 Error:  1.23898E+02 (-7.6E-16)
+MOM Date      1/01/01 12:00:00      6: En 1.776991E+00, MaxCFL  0.02331, Mass 6.395601537675E+16, Salt  23.74747787439, Temp   5.39345059774
+    Total Energy: 43793C360483B54B  1.1364923391051896E+17
+    Total Mass:   6.3956015376753936E+16, Change:   2.6066925337221518E+09 Error:  5.26656E+03 ( 8.2E-14)
+    Total Salt:   1.5187940600936398E+15, Change:   1.3033610253374999E+07 Error:  1.73918E+02 ( 1.1E-13)
+    Total Heat:   1.3539036667498020E+21, Change:  -2.2588517268403095E+18 Error:  2.90338E+08 ( 2.1E-13)
+      Total age:   7.4868142751298422E+13 yr kg
+      Total CFC11:   0.0000000000000000E+00 mol m-3 kg
+      Total CFC12:   0.0000000000000000E+00 mol m-3 kg
+SIS Date      1/01/01 18:00:00      9: Area 6.556929570019E+09 0.000000000000E+00, Mass  5.10772622931E+11 0.00000000000E+00
+ Total Ice Mass:   5.1077262293053424E+11, Change: -1.06165E+10 Error:  7.44641E-05 ( 1.5E-16)
+ Total Ice Salt:   2.5311158669134908E+09, Change: -6.36850E+07 Error:  9.72369E-07 ( 3.8E-16)
+ Total Ice Heat:  -1.5989188462913510E+17, Change:  2.27296E+15 Error: -1.84159E+01 ( 1.2E-16)
+MOM Date      1/01/01 18:00:00      9: En 1.722402E+00, MaxCFL  0.02177, Mass 6.395602662188E+16, Salt  23.74747457810, Temp   5.38545877950
+    Total Energy: 437875C16617B676  1.1015796708837974E+17
+    Total Mass:   6.3956026621875544E+16, Change:   1.1245121606850393E+10 Error:  3.67547E+03 ( 5.7E-14)
+    Total Salt:   1.5187941163193510E+15, Change:   5.6225711328812502E+07 Error:  1.21672E+02 ( 8.0E-14)
+    Total Heat:   1.3518977394106607E+21, Change:  -2.0059273391413878E+18 Error:  1.95535E+08 ( 1.4E-13)
+      Total age:   1.1129458991723167E+14 yr kg
+      Total CFC11:   0.0000000000000000E+00 mol m-3 kg
+      Total CFC12:   0.0000000000000000E+00 mol m-3 kg
+SIS Date      1/01/02 00:00:00     12: Area 6.319547905737E+09 0.000000000000E+00, Mass  4.84997379681E+11 0.00000000000E+00
+ Total Ice Mass:   4.8499737968120477E+11, Change: -2.57752E+10 Error:  1.00339E-04 ( 2.1E-16)
+ Total Ice Salt:   2.3907278123228388E+09, Change: -1.40388E+08 Error:  3.65139E-07 ( 1.5E-16)
+ Total Ice Heat:  -1.5233600409706074E+17, Change:  7.55588E+15 Error:  7.45301E+00 (-4.9E-17)
+MOM Date      1/01/02 00:00:00     12: En 1.680131E+00, MaxCFL  0.03120, Mass 6.395604818328E+16, Salt  23.74746825779, Temp   5.37691528591
+    Total Energy: 4377DC15CD490EF8  1.0745457057418022E+17
+    Total Mass:   6.3956048183282936E+16, Change:   2.1561407396259880E+10 Error:  3.63917E+03 ( 5.7E-14)
+    Total Salt:   1.5187942241264880E+15, Change:   1.0780713703962500E+08 Error:  1.18254E+02 ( 7.8E-14)
+    Total Heat:   1.3497535434299041E+21, Change:  -2.1441959807566525E+18 Error:  1.84096E+08 ( 1.4E-13)
+      Total age:   1.4725462118534153E+14 yr kg
+      Total CFC11:   0.0000000000000000E+00 mol m-3 kg
+      Total CFC12:   0.0000000000000000E+00 mol m-3 kg
+SIS Date      1/01/02 06:00:00     15: Area 5.900170082103E+09 0.000000000000E+00, Mass  4.35666269340E+11 0.00000000000E+00
+ Total Ice Mass:   4.3566626934045599E+11, Change: -4.93311E+10 Error:  1.84716E-04 ( 4.2E-16)
+ Total Ice Salt:   2.1329944159635756E+09, Change: -2.57733E+08 Error:  1.01288E-06 ( 4.7E-16)
+ Total Ice Heat:  -1.3727279964836568E+17, Change:  1.50632E+16 Error: -3.25560E+01 ( 2.4E-16)
+MOM Date      1/01/02 06:00:00     15: En 1.664731E+00, MaxCFL  0.04077, Mass 6.395609190254E+16, Salt  23.74745544236, Temp   5.36878898428
+    Total Energy: 4377A41A2ECE4A96  1.0646970921154390E+17
+    Total Mass:   6.3956091902540296E+16, Change:   4.3719257360008980E+10 Error:  3.41894E+03 ( 5.3E-14)
+    Total Salt:   1.5187944427228682E+15, Change:   2.1859638017006251E+08 Error:  1.10465E+02 ( 7.3E-14)
+    Total Heat:   1.3477145396102861E+21, Change:  -2.0390038196179730E+18 Error:  1.70666E+08 ( 1.3E-13)
+      Total age:   1.8385958843647209E+14 yr kg
+      Total CFC11:   0.0000000000000000E+00 mol m-3 kg
+      Total CFC12:   0.0000000000000000E+00 mol m-3 kg
+SIS Date      1/01/02 12:00:00     18: Area 5.287753803546E+09 0.000000000000E+00, Mass  3.63337975887E+11 0.00000000000E+00
+ Total Ice Mass:   3.6333797588668878E+11, Change: -7.23283E+10 Error: -1.10514E-04 (-3.0E-16)
+ Total Ice Salt:   1.7602388201572638E+09, Change: -3.72756E+08 Error: -2.31951E-07 (-1.3E-16)
+ Total Ice Heat:  -1.1409561014431846E+17, Change:  2.31772E+16 Error:  6.16057E+01 (-5.4E-16)
+MOM Date      1/01/02 12:00:00     18: En 1.659476E+00, MaxCFL  0.03870, Mass 6.395615922986E+16, Salt  23.74743570671, Temp   5.36064005276
+    Total Energy: 4377910120D29210  1.0613373593617229E+17
+    Total Mass:   6.3956159229862424E+16, Change:   6.7327322142647942E+10 Error:  3.64214E+03 ( 5.7E-14)
+    Total Salt:   1.5187947793595758E+15, Change:   3.3663670766681248E+08 Error:  1.15164E+02 ( 7.6E-14)
+    Total Heat:   1.3456703489935144E+21, Change:  -2.0441906167717110E+18 Error:  1.63432E+08 ( 1.2E-13)
+      Total age:   2.1943187075689866E+14 yr kg
+      Total CFC11:   0.0000000000000000E+00 mol m-3 kg
+      Total CFC12:   0.0000000000000000E+00 mol m-3 kg
+SIS Date      1/01/02 18:00:00     21: Area 4.533329903555E+09 0.000000000000E+00, Mass  2.83345094647E+11 0.00000000000E+00
+ Total Ice Mass:   2.8334509464725403E+11, Change: -7.99929E+10 Error:  6.57291E-05 ( 2.3E-16)
+ Total Ice Salt:   1.3566087568605127E+09, Change: -4.03630E+08 Error:  7.45058E-08 ( 5.5E-17)
+ Total Ice Heat:  -8.9455368575691968E+16, Change:  2.46402E+16 Error:  1.52078E+01 (-1.7E-16)
+MOM Date      1/01/02 18:00:00     21: En 1.659010E+00, MaxCFL  0.03499, Mass 6.395624120990E+16, Salt  23.74741167598, Temp   5.35215148678
+    Total Energy: 43778F50B4477187  1.0610401998530776E+17
+    Total Mass:   6.3956241209895568E+16, Change:   8.1980033141021149E+10 Error:  3.74346E+03 ( 5.9E-14)
+    Total Salt:   1.5187951892598390E+15, Change:   4.0990026317493749E+08 Error:  1.16187E+02 ( 7.6E-14)
+    Total Heat:   1.3435412040598089E+21, Change:  -2.1291449337054024E+18 Error:  1.46809E+08 ( 1.1E-13)
+      Total age:   2.5245514228836256E+14 yr kg
+      Total CFC11:   0.0000000000000000E+00 mol m-3 kg
+      Total CFC12:   0.0000000000000000E+00 mol m-3 kg
+SIS Date      1/01/03 00:00:00     24: Area 4.004597183244E+09 0.000000000000E+00, Mass  2.17268981407E+11 0.00000000000E+00
+ Total Ice Mass:   2.1726898140684235E+11, Change: -6.60761E+10 Error:  3.51237E-06 ( 1.6E-17)
+ Total Ice Salt:   1.0329017822393838E+09, Change: -3.23707E+08 Error: -1.49012E-07 (-1.4E-16)
+ Total Ice Heat:  -6.8879439617336440E+16, Change:  2.05759E+16 Error: -4.20948E+01 ( 6.1E-16)
+MOM Date      1/01/03 00:00:00     24: En 1.663696E+00, MaxCFL  0.03188, Mass 6.395631283739E+16, Salt  23.74739067993, Temp   5.34192106293
+    Total Energy: 4377A05C41200366  1.0640388087036067E+17
+    Total Mass:   6.3956312837386696E+16, Change:   7.1627491126244644E+10 Error:  4.08627E+03 ( 6.4E-14)
+    Total Salt:   1.5187955473974010E+15, Change:   3.5813756217281252E+08 Error:  1.26973E+02 ( 8.4E-14)
+    Total Heat:   1.3409745805150952E+21, Change:  -2.5666235447137367E+18 Error:  1.62544E+08 ( 1.2E-13)
+      Total age:   2.8635902902855144E+14 yr kg
+      Total CFC11:   0.0000000000000000E+00 mol m-3 kg
+      Total CFC12:   0.0000000000000000E+00 mol m-3 kg
+ ===============================================
+t = TimeSinceStart[days]=        2.000
+ ===============================================
+Stocks of water                                        ATM                    LND                    ICE                    OCN
+Total =S(t)               [Kg]           0.000000000000000E+00   0.000000000000000E+00   2.172689814068423E+11   6.395631283738673E+16
+Change=S(t)-S(0)          [Kg]           0.000000000000000E+00   0.000000000000000E+00   2.172689814068423E+11  -2.253135461760000E+11
+Input =F(t)               [Kg]          -2.080423467882341E+13   1.804573235685731E+13   2.173101489563574E+11   2.413024832473729E+12
+Diff  =F(t) - (S(t)-S(0)) [Kg]          -2.080423467882341E+13   1.804573235685731E+13   4.116754951507568E+07   2.638338378649729E+12
+Error =Diff/S(0)          [NonDim]      -2.080423467882341E+13   1.804573235685731E+13   4.116754951507568E+07   4.125205107917875E-05
+ 
+Lost Stocks in the exchange between Ice and Ocean water[Kg]       1.281673405360171E+11
+ 
+ 
+Stocks of heat                                        ATM                    LND                    ICE                    OCN
+Total =S(t)               [Joules]       0.000000000000000E+00   0.000000000000000E+00  -6.887943961733644E+16   1.340974580515096E+21
+Change=S(t)-S(0)          [Joules]       0.000000000000000E+00   0.000000000000000E+00  -6.887943961733644E+16  -1.657868191524114E+19
+Input =F(t)               [Joules]      -3.301262488302060E+19   5.087663149150857E+19  -1.053344637348352E+17  -1.692263850911760E+19
+Diff  =F(t) - (S(t)-S(0)) [Joules]      -3.301262488302060E+19   5.087663149150857E+19  -3.645502411749876E+16  -3.439565938764636E+17
+Error =Diff/S(0)          [NonDim]      -3.301262488302060E+19   5.087663149150857E+19  -3.645502411749876E+16  -2.533650821631124E-04
+ 
+Lost Stocks in the exchange between Ice and Ocean heat[Joules]      -8.360336356355297E+17
+ 
+ 
+Stocks of salt                                        ATM                    LND                    ICE                    OCN
+Total =S(t)               [Kg]           0.000000000000000E+00   0.000000000000000E+00   1.032901782239384E+09   1.518795547397402E+15
+Change=S(t)-S(0)          [Kg]           0.000000000000000E+00   0.000000000000000E+00   1.032901782239384E+09  -1.126566867250000E+09
+Input =F(t)               [Kg]           0.000000000000000E+00   0.000000000000000E+00   1.032901782239381E+09  -1.126567890655458E+09
+Diff  =F(t) - (S(t)-S(0)) [Kg]           0.000000000000000E+00   0.000000000000000E+00  -2.622604370117188E-06  -1.023405457735062E+03
+Error =Diff/S(0)          [NonDim]       0.000000000000000E+00   0.000000000000000E+00  -2.622604370117188E-06  -6.738265070490519E-13
+ 
+Lost Stocks in the exchange between Ice and Ocean salt[Kg]       9.366610841607654E+07
+ 
+ 
+ BEGIN CHECKSUM(Atmos_data_type):: coupler_end           0
+CHECKSUM::     atm%lon_bnd                 =     BEC57687E1BC3C7C
+CHECKSUM::     atm%lat_bnd                 =     EA3F72F732267D01
+CHECKSUM::     atm%t_bot                   =      DB3ACE4E675D410
+CHECKSUM::     atm%tr_bot(:,:,n)           =     B9B9A565DF333D2C
+CHECKSUM::     atm%z_bot                   =     AD48000000000000
+CHECKSUM::     atm%p_bot                   =     B8BF601A0563DFA2
+CHECKSUM::     atm%u_bot                   =      5D8A4DFD83EF554
+CHECKSUM::     atm%v_bot                   =     84612AFCCBA76CDB
+CHECKSUM::     atm%p_surf                  =     B8BF601A0563DFA2
+CHECKSUM::     atm%slp                     =     B875540000000000
+CHECKSUM::     atm%gust                    =                    0
+CHECKSUM::     atm%coszen                  =                    0
+CHECKSUM::     atm%flux_sw                 =                    0
+CHECKSUM::     atm%flux_sw_dir             =                    0
+CHECKSUM::     atm%flux_sw_dif             =                    0
+CHECKSUM::     atm%flux_sw_down_vis_dir    =                    0
+CHECKSUM::     atm%flux_sw_down_vis_dif    =                    0
+CHECKSUM::     atm%flux_sw_down_total_dir  =                    0
+CHECKSUM::     atm%flux_sw_down_total_dif  =                    0
+CHECKSUM::     atm%flux_sw_vis             =                    0
+CHECKSUM::     atm%flux_sw_vis_dir         =                    0
+CHECKSUM::     atm%flux_sw_vis_dif         =                    0
+CHECKSUM::     atm%flux_lw                 =                    0
+CHECKSUM::     atm%lprec                   =                    0
+CHECKSUM::     atm%fprec                   =                    0
+ BEGIN CHECKSUM(lnd_ice_Atm_bnd_type):: coupler_end           0
+CHECKSUM::lnd_ice_atm_bnd_type%t           =      E4B05177DFF0A1D
+CHECKSUM::lnd_ice_atm_bnd_type%albedo      =     41DEF28CA7D22C69
+CHECKSUM::lnd_ice_atm_bnd_type%albedo_vis_ =     71271ED46617369C
+CHECKSUM::lnd_ice_atm_bnd_type%albedo_nir_ =     7122B170E97E29AF
+CHECKSUM::lnd_ice_atm_bnd_type%albedo_vis_ =     61036B34838A5AF4
+CHECKSUM::lnd_ice_atm_bnd_type%albedo_nir_ =     60FC85B16A6B7433
+CHECKSUM::lnd_ice_atm_bnd_type%land_frac   =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dt_t        =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dt_tr(:,:,n =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dt_tr(:,:,n =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dt_tr(:,:,n =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%dt_tr(:,:,n =                    0
+CHECKSUM::lnd_ice_atm_bnd_type%u_flux      =     B6D23A2E0514069B
+CHECKSUM::lnd_ice_atm_bnd_type%v_flux      =     355E24AE228C165B
+CHECKSUM::lnd_ice_atm_bnd_type%dtaudu      =     267127AFDE577EEF
+CHECKSUM::lnd_ice_atm_bnd_type%dtaudv      =     26DF58F0E5CF55D4
+CHECKSUM::lnd_ice_atm_bnd_type%u_star      =     40963195623D0943
+CHECKSUM::lnd_ice_atm_bnd_type%b_star      =     6B896DC0F587289D
+CHECKSUM::lnd_ice_atm_bnd_type%q_star      =     6859497D708041A0
+CHECKSUM::lnd_ice_atm_bnd_type%wind        =     98310446F1DAB0D9
+CHECKSUM::lnd_ice_atm_bnd_type%thv_atm     =      DBBA35E4BC80237
+CHECKSUM::lnd_ice_atm_bnd_type%thv_surf    =      E4FF93E931E1ACE
+CHECKSUM::lnd_ice_atm_bnd_type%rough_mom   =     B777FDC577FE4219
+ BEGIN CHECKSUM(ice_data_type):: coupler_end           0
+   CHECKSUM::   ice_data_type%part_size       =     EB6CFA2DE1A31B75
+   CHECKSUM::   ice_data_type%t_surf          =     554D428E47FF8620
+   CHECKSUM::   ice_data_type%s_surf          =     C99142639CDAE1EB
+   CHECKSUM::   ice_data_type%albedo          =     7FB5E362F8526FB9
+   CHECKSUM::   ice_data_type%albedo_vis_dir  =     F0E67540431933B6
+   CHECKSUM::   ice_data_type%albedo_nir_dir  =     F0DF043900E9B192
+   CHECKSUM::   ice_data_type%albedo_vis_dif  =     E088DC9183E45716
+   CHECKSUM::   ice_data_type%albedo_nir_dif  =     E07D3E9F06E82DB5
+   CHECKSUM::       ice_data_type%rough_mom   =     355143393AB43382
+   CHECKSUM::       ice_data_type%rough_heat  =     355143393AB43382
+   CHECKSUM::       ice_data_type%rough_moist =     355143393AB43382
+   CHECKSUM::           ice_data_type%u_surf  =     4495134207802463
+   CHECKSUM::           ice_data_type%v_surf  =     46DD87472C76DDA7
+   CHECKSUM::                ice%cfc_11_flux_alpha_ice =     A70011765CC42D9A
+   CHECKSUM::                ice%cfc_11_flux_csurf_ice =     41DEAF5C832C4FC0
+   CHECKSUM::                ice%cfc_12_flux_alpha_ice =     5A9D5471E6A58AEE
+   CHECKSUM::                ice%cfc_12_flux_csurf_ice =     3B334D6F187A79C0
+   CHECKSUM::  ice_data_type%flux_u           =     67E1CDA36F6C9F65
+   CHECKSUM::  ice_data_type%flux_v           =     2C08DCD51C1568DE
+   CHECKSUM::  ice_data_type%flux_t           =     1C3DDE23BF7B61B8
+   CHECKSUM::  ice_data_type%flux_q           =     1A2AEC76517F9467
+   CHECKSUM::  ice_data_type%flux_lw          =     DEE6C291D218FE7B
+   CHECKSUM::  ice_data_type%flux_sw_vis_dir  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_vis_dif  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_nir_dir  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_nir_dif  =                    0
+   CHECKSUM::  ice_data_type%flux_lh          =     9C5A9BFC850D5717
+   CHECKSUM::  ice_data_type%lprec            =     FDE9332E20E14FD1
+   CHECKSUM::  ice_data_type%fprec            =     260A95A170DC640D
+   CHECKSUM::  ice_data_type%p_surf           =     80B3CD50AA8D6480
+   CHECKSUM::  ice_data_type%runoff           =     92ADF80773A45AAD
+   CHECKSUM::  ice_data_type%calving          =                    0
+   CHECKSUM::  ice_data_type%flux_salt        =     7D5FA0698FA548BF
+ BEGIN CHECKSUM(atmos_ice_boundary_type):: coupler_end           0
+CHECKSUM::       atm_ice_bnd_type%u_flux   =     59E09B8F725A8819
+CHECKSUM::       atm_ice_bnd_type%v_flux   =     5C165B8440867EA4
+CHECKSUM::       atm_ice_bnd_type%u_star   =     EC1F9879BE10E5C3
+CHECKSUM::       atm_ice_bnd_type%t_flux   =     9C21DA2A6CA86F86
+CHECKSUM::       atm_ice_bnd_type%q_flux   =     9774F1275BA6D815
+CHECKSUM::       atm_ice_bnd_type%lw_flux  =     26E68D0753F9549E
+CHECKSUM::atm_ice_bnd_type%sw_flux_vis_dir =                    0
+CHECKSUM::atm_ice_bnd_type%sw_flux_vis_dif =                    0
+CHECKSUM::atm_ice_bnd_type%sw_flux_nir_dir =                    0
+CHECKSUM::atm_ice_bnd_type%sw_flux_nir_dif =                    0
+CHECKSUM::atm_ice_bnd_type%sw_down_vis_dir =                    0
+CHECKSUM::atm_ice_bnd_type%sw_down_vis_dif =                    0
+CHECKSUM::atm_ice_bnd_type%sw_down_nir_dir =                    0
+CHECKSUM::atm_ice_bnd_type%sw_down_nir_dif =                    0
+CHECKSUM::        atm_ice_bnd_type%lprec   =     F0A940AB68131556
+CHECKSUM::        atm_ice_bnd_type%fprec   =     E4AE975B4685B8EE
+CHECKSUM::        atm_ice_bnd_type%dhdt    =     79F0000000000000
+CHECKSUM::        atm_ice_bnd_type%dedt    =     96DD94D0DCFCC41C
+CHECKSUM::        atm_ice_bnd_type%drdt    =      FB0000000000000
+CHECKSUM::        atm_ice_bnd_type%coszen  =                    0
+CHECKSUM::        atm_ice_bnd_type%p       =                    0
+ BEGIN CHECKSUM(land_data_type):: coupler_end           0
+CHECKSUM::         land%tile_size          =     6BE0000000000000
+CHECKSUM::         land%t_surf             =      E36200000000000
+CHECKSUM::         land%t_ca               =      E36200000000000
+CHECKSUM::         land%albedo             =     27733333333333B4
+CHECKSUM::         land%albedo_vis_dir     =                    0
+CHECKSUM::         land%albedo_nir_dir     =                    0
+CHECKSUM::         land%albedo_vis_dif     =                    0
+CHECKSUM::         land%albedo_nir_dif     =                    0
+CHECKSUM::         land%rough_mom          =     E4A28F5C28F5C2B6
+CHECKSUM::         land%rough_heat         =     27733333333333B4
+CHECKSUM::         land%rough_scale        =     6BE0000000000000
+CHECKSUM::         land%tr                 =                    0
+CHECKSUM::         land%discharge          =                    0
+CHECKSUM::         land%discharge_snow     =                    0
+CHECKSUM::         land%discharge_heat     =                    0
+ BEGIN CHECKSUM(atmos_land_boundary_type):: coupler_end           0
+CHECKSUM::     albt%t_flux                 =                    0
+CHECKSUM::     albt%lw_flux                =                    0
+CHECKSUM::     albt%lwdn_flux              =                    0
+CHECKSUM::     albt%sw_flux                =                    0
+CHECKSUM::   albt%swdn_flux                =                    0
+CHECKSUM::     albt%lprec                  =                    0
+CHECKSUM::     albt%fprec                  =                    0
+CHECKSUM::     albt%tprec                  =     627C3E52DF44FD74
+CHECKSUM::     albt%sw_flux_down_vis_dir   =                    0
+CHECKSUM::     albt%sw_flux_down_total_dir =                    0
+CHECKSUM::     albt%sw_flux_down_vis_dif   =                    0
+CHECKSUM::     albt%sw_flux_down_total_dif =                    0
+CHECKSUM::     albt%dhdt                   =     9928000000000000
+CHECKSUM::     albt%dhdq                   =                    0
+CHECKSUM::     albt%drdt                   =     9928000000000000
+CHECKSUM::     albt%cd_m                   =     A8F097C1B83E5443
+CHECKSUM::     albt%cd_t                   =     8606B83A3F908097
+CHECKSUM::     albt%ustar                  =     D3ECC452EB1FE35F
+CHECKSUM::     albt%bstar                  =     1EB612E9E7915F66
+CHECKSUM::     albt%wind                   =      D7570938EEAA48A
+CHECKSUM::     albt%z_bot                  =     1F7FFFFFFFFFFFE5
+CHECKSUM::     albt%drag_q                 =                    0
+CHECKSUM::     albt%p_surf                 =     B875540000000000
+CHECKSUM::     albt%tr_flux                =                    0
+CHECKSUM::     albt%dfdtr                  =     A8467480557F3AEF
+ BEGIN CHECKSUM(ocean_type):: coupler_end           0
+   CHECKSUM::     ocean%t_surf    =      E4D29FBA8FDAC74
+   CHECKSUM::     ocean%s_surf    =     C9919276B1135669
+   CHECKSUM::     ocean%u_surf    =     ECFFC9AA96FF252A
+   CHECKSUM::     ocean%v_surf    =     2EEE42651C023CF7
+   CHECKSUM::     ocean%sea_lev   =      F07EEBB956457E9
+   CHECKSUM::     ocean%frazil    =                    0
+   CHECKSUM::ocean%melt_potential =                    0
+   CHECKSUM::              ocean%cfc_11_flux_alpha_ocn =     9BD6348FFC42923E
+   CHECKSUM::              ocean%cfc_11_flux_csurf_ocn =     E04FC7E4C08762A0
+   CHECKSUM::              ocean%cfc_12_flux_alpha_ocn =     8F1B3115110EB6D9
+   CHECKSUM::              ocean%cfc_12_flux_csurf_ocn =     DF333792841469A0
+ BEGIN CHECKSUM(ice_ocean_boundary_type):: coupler_end           0
+   CHECKSUM::iobt%u_flux          =     E800F294278C8B94
+   CHECKSUM::iobt%v_flux          =     ACA073B93B645336
+   CHECKSUM::iobt%t_flux          =     9D2ED649AB57C86B
+   CHECKSUM::iobt%q_flux          =     1B17EE8F56E90372
+   CHECKSUM::iobt%salt_flux       =     7D65C804BFD40ADF
+   CHECKSUM::iobt%lw_flux         =     DEDB8E4AD767FB0B
+   CHECKSUM::iobt%sw_flux_vis_dir =                    0
+   CHECKSUM::iobt%sw_flux_vis_dif =                    0
+   CHECKSUM::iobt%sw_flux_nir_dir =                    0
+   CHECKSUM::iobt%sw_flux_nir_dif =                    0
+   CHECKSUM::iobt%lprec           =     FDF22E71D132187A
+   CHECKSUM::iobt%fprec           =     260AF821DAA9F4B6
+   CHECKSUM::iobt%runoff          =     92ADF80773A45AAD
+   CHECKSUM::iobt%calving         =                    0
+   CHECKSUM::iobt%p               =     80BA549305A15976
+   CHECKSUM::            iobt%cfc_11_flux_flux_ice_ocn =                    0
+   CHECKSUM::            iobt%cfc_12_flux_flux_ice_ocn =                    0
+ BEGIN CHECKSUM(ice_data_type):: coupler_end           0
+   CHECKSUM::   ice_data_type%part_size       =     EB6CFA2DE1A31B75
+   CHECKSUM::   ice_data_type%t_surf          =     554D428E47FF8620
+   CHECKSUM::   ice_data_type%s_surf          =     C99142639CDAE1EB
+   CHECKSUM::   ice_data_type%albedo          =     7FB5E362F8526FB9
+   CHECKSUM::   ice_data_type%albedo_vis_dir  =     F0E67540431933B6
+   CHECKSUM::   ice_data_type%albedo_nir_dir  =     F0DF043900E9B192
+   CHECKSUM::   ice_data_type%albedo_vis_dif  =     E088DC9183E45716
+   CHECKSUM::   ice_data_type%albedo_nir_dif  =     E07D3E9F06E82DB5
+   CHECKSUM::       ice_data_type%rough_mom   =     355143393AB43382
+   CHECKSUM::       ice_data_type%rough_heat  =     355143393AB43382
+   CHECKSUM::       ice_data_type%rough_moist =     355143393AB43382
+   CHECKSUM::           ice_data_type%u_surf  =     4495134207802463
+   CHECKSUM::           ice_data_type%v_surf  =     46DD87472C76DDA7
+   CHECKSUM::                ice%cfc_11_flux_alpha_ice =     A70011765CC42D9A
+   CHECKSUM::                ice%cfc_11_flux_csurf_ice =     41DEAF5C832C4FC0
+   CHECKSUM::                ice%cfc_12_flux_alpha_ice =     5A9D5471E6A58AEE
+   CHECKSUM::                ice%cfc_12_flux_csurf_ice =     3B334D6F187A79C0
+   CHECKSUM::  ice_data_type%flux_u           =     67E1CDA36F6C9F65
+   CHECKSUM::  ice_data_type%flux_v           =     2C08DCD51C1568DE
+   CHECKSUM::  ice_data_type%flux_t           =     1C3DDE23BF7B61B8
+   CHECKSUM::  ice_data_type%flux_q           =     1A2AEC76517F9467
+   CHECKSUM::  ice_data_type%flux_lw          =     DEE6C291D218FE7B
+   CHECKSUM::  ice_data_type%flux_sw_vis_dir  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_vis_dif  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_nir_dir  =                    0
+   CHECKSUM::  ice_data_type%flux_sw_nir_dif  =                    0
+   CHECKSUM::  ice_data_type%flux_lh          =     9C5A9BFC850D5717
+   CHECKSUM::  ice_data_type%lprec            =     FDE9332E20E14FD1
+   CHECKSUM::  ice_data_type%fprec            =     260A95A170DC640D
+   CHECKSUM::  ice_data_type%p_surf           =     80B3CD50AA8D6480
+   CHECKSUM::  ice_data_type%runoff           =     92ADF80773A45AAD
+   CHECKSUM::  ice_data_type%calving          =                    0
+   CHECKSUM::  ice_data_type%flux_salt        =     7D5FA0698FA548BF
+ BEGIN CHECKSUM(ocean_ice_boundary_type):: coupler_end           0
+CHECKSUM::      ocn_ice_bnd_type%u         =     6C321272034AAD3C
+CHECKSUM::      ocn_ice_bnd_type%v         =     ADEFA82B3F67FD7F
+CHECKSUM::      ocn_ice_bnd_type%t         =      E4D3694655F7FCB
+CHECKSUM::      ocn_ice_bnd_type%s         =     C99142639CDAE1EB
+CHECKSUM::      ocn_ice_bnd_type%frazil    =                    0
+CHECKSUM::      ocn_ice_bnd_type%sea_level =     8E56379951DC111D
+   CHECKSUM::           oibt%cfc_11_flux_alpha_ocn_ice =     9BD5583E64CB5CEF
+   CHECKSUM::           oibt%cfc_11_flux_csurf_ocn_ice =     E04FC7E4C08762A0
+   CHECKSUM::           oibt%cfc_12_flux_alpha_ocn_ice =     8F1A38BDA670EC7D
+   CHECKSUM::           oibt%cfc_12_flux_csurf_ocn_ice =     DF333792841469A0
+ ice model domain decomposition
+whalo =    2, ehalo =    2, shalo =    2, nhalo =    2
+  X-AXIS =   23
+  Y-AXIS =   14
+ ice model domain decomposition
+whalo =    1, ehalo =    1, shalo =    1, nhalo =    1
+  X-AXIS =   11
+  Y-AXIS =    7
+                               Memuse(MB) at Memory HiWaterMark=  3.120E+02  3.120E+02  0.000E+00  3.120E+02
+ MPP_DOMAINS_STACK high water mark=         840
+
+Tabulating mpp_clock statistics across      1 PEs...
+
+                                      hits          tmin          tmax          tavg          tstd  tfrac grain pemin pemax
+Total runtime                            1     55.110850     55.110850     55.110850      0.000000  1.000     0     0     0
+Initialization                           1      1.292695      1.292695      1.292695      0.000000  0.023     0     0     0
+  Init: atmos_model_init                 1      0.002528      0.002528      0.002528      0.000000  0.000     0     0     0
+  Init: land_model_init                  1      0.001158      0.001158      0.001158      0.000000  0.000     0     0     0
+  Init: ice_model_init                   1      0.069125      0.069125      0.069125      0.000000  0.001     0     0     0
+  Init: ocean_model_init                 1      1.139996      1.139996      1.139996      0.000000  0.021     0     0     0
+  Init: flux_exchange_init               1      0.024535      0.024535      0.024535      0.000000  0.000     0     0     0
+Main loop                                1     53.696361     53.696361     53.696361      0.000000  0.974     0     0     0
+Termination                              1      0.121651      0.121651      0.121651      0.000000  0.002     0     0     0
+generate_sfc_xgrid                      24      0.016323      0.016323      0.016323      0.000000  0.000     0     0     0
+flux_ocean_to_ice                       24      0.002448      0.002448      0.002448      0.000000  0.000     0     0     0
+flux_ice_to_ocean                       24      0.001220      0.001220      0.001220      0.000000  0.000     0     0     0
+ATM                                     48      3.992217      3.992217      3.992217      0.000000  0.072     0     0     0
+ ATM: atmos loop                        24      0.914368      0.914368      0.914368      0.000000  0.017     0     0     0
+  A-L: atmos_tracer_driver_gathe         0      0.000000      0.000000      0.000000      0.000000  0.000     0     0     0
+  A-L: sfc_boundary_layer               24      0.453616      0.453616      0.453616      0.000000  0.008     0     0     0
+  A-L: update_atmos_model_dynami         0      0.000000      0.000000      0.000000      0.000000  0.000     0     0     0
+  A-L: serial radiation                 24      0.000011      0.000011      0.000011      0.000000  0.000     0     0     0
+  A-L: update_atmos_model_down           0      0.000000      0.000000      0.000000      0.000000  0.000     0     0     0
+  A-L: flux_down_from_atmos             24      0.241648      0.241648      0.241648      0.000000  0.004     0     0     0
+  A-L: update_land_model_fast            0      0.000000      0.000000      0.000000      0.000000  0.000     0     0     0
+  A-L: update_ice_model_fast            24      0.207838      0.207838      0.207838      0.000000  0.004     0     0     0
+  A-L: flux_up_to_atmos                 24      0.010851      0.010851      0.010851      0.000000  0.000     0     0     0
+  A-L: update_atmos_model_up             0      0.000000      0.000000      0.000000      0.000000  0.000     0     0     0
+  A-L: update_atmos_model_state         24      0.000003      0.000003      0.000003      0.000000  0.000     0     0     0
+ ATM: update_land_model_slow             0      0.000000      0.000000      0.000000      0.000000  0.000     0     0     0
+ ATM: flux_land_to_ice                  24      0.011417      0.011417      0.011417      0.000000  0.000     0     0     0
+ Ice: set_ice_surface fast              24      0.074360      0.074360      0.074360      0.000000  0.001     0     0     0
+ Ice: update_ice_model_slow fast        24      0.153665      0.153665      0.153665      0.000000  0.003     0     0     0
+ Ice: set_ice_surface slow              24      0.008254      0.008254      0.008254      0.000000  0.000     0     0     0
+ Ice: update_ice_model_slow slow        24      2.822995      2.822995      2.822995      0.000000  0.051     0     0     0
+ Ice: flux_ice_to_ocean_stocks          24      0.002610      0.002610      0.002610      0.000000  0.000     0     0     0
+ Ice: set_ice_surface exchange          24      0.026894      0.026894      0.026894      0.000000  0.000     0     0     0
+ Ice: update_ice_model_slow exch        24      0.072830      0.072830      0.072830      0.000000  0.001     0     0     0
+OCN                                     24     49.577751     49.577751     49.577751      0.000000  0.900     0     0     0
+flux_check_stocks                        0      0.000000      0.000000      0.000000      0.000000  0.000     0     0     0
+intermediate restart                     0      0.000000      0.000000      0.000000      0.000000  0.000     0     0     0
+final flux_check_stocks                  1      0.007312      0.007312      0.007312      0.000000  0.000     0     0     0
+(Ocean advect tracer)                  120      2.351311      2.351311      2.351311      0.000000  0.043    31     0     0
+Ice                                    144      3.132993      3.132993      3.132993      0.000000  0.057     1     0     0
+Ice Fast                                48      0.282160      0.282160      0.282160      0.000000  0.005    11     0     0
+Ice Slow                                72      2.823908      2.823908      2.823908      0.000000  0.051    11     0     0
+Ice Fast/Slow Exchange                  24      0.026878      0.026878      0.026878      0.000000  0.000    11     0     0
+Ocean Initialization                     2      1.190761      1.190761      1.190761      0.000000  0.022    11     0     0
+Ocean                                   24     49.438573     49.438573     49.438573      0.000000  0.897     1     0     0
+Ocean dynamics                          96     37.859261     37.859261     37.859261      0.000000  0.687    11     0     0
+Ocean thermodynamics and tracers        72      8.853806      8.853806      8.853806      0.000000  0.161    11     0     0
+Ocean Other                            144      2.531571      2.531571      2.531571      0.000000  0.046    11     0     0
+(Ocean tracer advection)                48      4.026060      4.026060      4.026060      0.000000  0.073    21     0     0
+(Ocean diabatic driver)                 24      4.827714      4.827714      4.827714      0.000000  0.088    21     0     0
+(Ocean continuity equation *)            0      0.000000      0.000000      0.000000      0.000000  0.000    31     0     0
+(Ocean set BBL viscosity)               24      0.364179      0.364179      0.364179      0.000000  0.007    31     0     0
+(Ocean message passing *)              120      0.002003      0.002003      0.002003      0.000000  0.000    31     0     0
+(Ocean MOM_initialize_state)             2      0.652970      0.652970      0.652970      0.000000  0.012    31     0     0
+(Ocean thickness diffusion *)           24      4.251591      4.251591      4.251591      0.000000  0.077    31     0     0
+(Ocean mixed layer restrat)             48      0.099497      0.099497      0.099497      0.000000  0.002    31     0     0
+(Ocean collective diagnostics)         120      2.138515      2.138515      2.138515      0.000000  0.039    31     0     0
+(Ocean Z-space diagnostics)              0      0.000000      0.000000      0.000000      0.000000  0.000    31     0     0
+(Ocean ALE)                              0      0.000000      0.000000      0.000000      0.000000  0.000    31     0     0
+(Stochastic EOS)                        48      0.000012      0.000012      0.000012      0.000000  0.000    31     0     0
+(SGS Temperature Variance)              48      0.000014      0.000014      0.000014      0.000000  0.000    31     0     0
+(Ocean diagnostics framework)          735      2.485874      2.485874      2.485874      0.000000  0.045    31     0     0
+(Ocean Coriolis & mom advection)        96      4.051160      4.051160      4.051160      0.000000  0.074    31     0     0
+(Ocean continuity equation)            144     12.808960     12.808960     12.808960      0.000000  0.232    31     0     0
+(Ocean pressure force)                  48      3.765219      3.765219      3.765219      0.000000  0.068    31     0     0
+(Ocean vertical viscosity)             144      3.565078      3.565078      3.565078      0.000000  0.065    31     0     0
+(Ocean horizontal viscosity)            48      3.431497      3.431497      3.431497      0.000000  0.062    31     0     0
+(Ocean momentum increments)             96      0.325374      0.325374      0.325374      0.000000  0.006    31     0     0
+(Ocean message passing)                432      0.000889      0.000889      0.000889      0.000000  0.000    31     0     0
+(Ocean barotropic mode calc)            96      0.094040      0.094040      0.094040      0.000000  0.002    31     0     0
+(Ocean barotropic mode stepping)        96      3.612279      3.612279      3.612279      0.000000  0.066    31     0     0
+(Ocean barotropic forcing calc)         96      0.270860      0.270860      0.270860      0.000000  0.005    31     0     0
+(Ocean kappa_shear)                     24      0.342421      0.342421      0.342421      0.000000  0.006    31     0     0
+(Ocean diabatic entrain)                24      0.825068      0.825068      0.825068      0.000000  0.015    31     0     0
+(Ocean mixed layer)                     24      0.565819      0.565819      0.565819      0.000000  0.010    31     0     0
+(Ocean vert remap)                      24      0.091455      0.091455      0.091455      0.000000  0.002    31     0     0
+(Ocean set_diffusivity)                 48      1.381850      1.381850      1.381850      0.000000  0.025    31     0     0
+(Ocean KPP)                              0      0.000000      0.000000      0.000000      0.000000  0.000    31     0     0
+(Ocean tracer_columns)                  24      0.259993      0.259993      0.259993      0.000000  0.005    26     0     0
+(Ocean diffuse tracer)                  24      0.959977      0.959977      0.959977      0.000000  0.017    31     0     0
+(Ocean epipycnal diffuse tracer)        24      0.579043      0.579043      0.579043      0.000000  0.011    31     0     0
+Ocean surface forcing                   49      0.055371      0.055371      0.055371      0.000000  0.001    11     0     0
+Land-ice-atm coupler                   121      0.734075      0.734075      0.734075      0.000000  0.013     1     0     0
+SFC boundary layer                      24      0.453509      0.453509      0.453509      0.000000  0.008    11     0     0
+Ice-ocean coupler                       48      0.003625      0.003625      0.003625      0.000000  0.000     1     0     0
+ MPP_STACK high water mark=           0

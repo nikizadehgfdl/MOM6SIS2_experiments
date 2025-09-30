@@ -16,4 +16,10 @@ USE_NET_FW_ADJUSTMENT_SIGN_BUG = False
 #override GEOTHERMAL_SCALE = 0.0
 ! GEOTHERMAL_FILE = "geothermal_davies2013_v1.nc"
 ! GEOTHERMAL_VARNAME = "geothermal_hf" ! default = "geo_heat"
+! Needed for cobaltv3                                                                                                   
+#override MAX_FIELDS = 110
+#override PHA_MLD_CALC = True                                                                                           
+#override PHA_MLD_USE_DELTA_RHO = True                                                                                  
+#override PHA_MLD_HREF = 10.0 ! can also remove for the default of 0.0                                                  
+#override PHA_MLD_DRHO = 0.03                                                                                           
 

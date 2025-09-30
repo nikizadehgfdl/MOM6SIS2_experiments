@@ -1,0 +1,6 @@
+./linux-build.bash -m lscamd50 -p intel25 -t repro -f mom6sis2
+source ../../builds/lscamd50/intel25.env ; mpirun -n 1 ../../builds/build/lscamd50-intel25/ocean_ice/repro/MOM6SIS2 |& tee stdout.lscamd50-intel25.repro.n1.20250212
+
+./linux-build.bash -m lscamd50 -p nvhpc24.9 -t debug -f  mom6sis2
+source ../../builds/lscamd50/nvhpc24.9.env ; mpirun -n 1 ../../builds/build/lscamd50-nvhpc24.9/ocean_ice/repro/MOM6SIS2 |& tee stdout.lscamd50-nvhpc24.9.debug.n1.20250220
+
